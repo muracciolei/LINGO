@@ -1,0 +1,45 @@
+/* LINGO — tokens de diseño (identidad visual propia) */
+:root {
+  --primary: #0ea371;
+  --primary-strong: #0b8a60;
+  --primary-soft: #dcf5eb;
+  --secondary: #3b82f6;
+  --secondary-soft: #e4eeff;
+  --reward: #f5b301;
+  --reward-soft: #fdf1cf;
+  --danger: #e5484d;
+  --danger-soft: #fde8e9;
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --surface-2: #eef3f0;
+  --text: #17251f;
+  --text-muted: #5f7269;
+  --border: #e2eae5;
+  --shadow: 0 2px 12px rgba(14, 60, 44, 0.08);
+  --shadow-lg: 0 10px 30px rgba(14, 60, 44, 0.14);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --nav-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --font: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+[data-theme='dark'] {
+  --primary: #2fd39a;
+  --primary-strong: #0ea371;
+  --primary-soft: #0d3a2c;
+  --secondary: #60a5fa;
+  --secondary-soft: #12294a;
+  --reward: #f5b301;
+  --reward-soft: #3d3113;
+  --danger: #f26d6f;
+  --danger-soft: #3d1d1e;
+  --bg: #0e1512;
+  --surface: #17211c;
+  --surface-2: #1f2c25;
+  --text: #e8f1ec;
+  --text-muted: #93a89d;
+  --border: #263529;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.55);
+}
