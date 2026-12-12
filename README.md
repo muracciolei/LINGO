@@ -34,7 +34,11 @@ npm run preview  # servir dist/
 
 ## Despliegue (GitHub Pages)
 
+Sitio publicado: **https://muracciolei.github.io/LINGO/**
+
 Al hacer push a `main`, el workflow `.github/workflows/deploy.yml` ejecuta tests, build y despliegue automático a Pages (HTTPS). La app usa `base: /LINGO/` y `HashRouter`, por lo que todas las rutas funcionan en hosting estático.
+
+Requisito de una sola vez: en **Settings → Pages → Build and deployment**, la fuente debe ser **GitHub Actions**. El `GITHUB_TOKEN` del workflow no puede cambiar esa configuración porque requiere permisos de administración del repositorio; por eso el workflow no intenta modificarla.
 
 ## Estructura
 
