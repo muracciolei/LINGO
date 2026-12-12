@@ -38,6 +38,21 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Ensure Pages deploys with GitHub Actions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo="${{ github.repository }}"
+          curl -fsS -X PUT \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$repo/pages" \
+            -d '{"build_type":"workflow"}' > /dev/null
+          echo "Pages source set to GitHub Actions."
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

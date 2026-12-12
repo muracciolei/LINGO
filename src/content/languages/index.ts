@@ -12,6 +12,9 @@ export const LANGUAGES: LanguageDef[] = [
   { code: 'fr', nameNative: 'Français', flag: '🇫🇷', dir: 'ltr', voice: 'fr-FR', hasTts: true },
   { code: 'de', nameNative: 'Deutsch', flag: '🇩🇪', dir: 'ltr', voice: 'de-DE', hasTts: true },
   { code: 'pt', nameNative: 'Português', flag: '🇵🇹', dir: 'ltr', voice: 'pt-PT', hasTts: true },
+  // El latín no tiene voces de síntesis fiables en los navegadores: se aprende
+  // con lectura, escritura y comprensión, sin depender del TTS.
+  { code: 'la', nameNative: 'Lingua Latina', flag: '🏛️', dir: 'ltr', voice: 'la', hasTts: false },
   { code: 'fi', nameNative: 'Suomi', flag: '🇫🇮', dir: 'ltr', voice: 'fi-FI', hasTts: true },
   { code: 'no', nameNative: 'Norsk', flag: '🇳🇴', dir: 'ltr', voice: 'nb-NO', hasTts: true },
   { code: 'sv', nameNative: 'Svenska', flag: '🇸🇪', dir: 'ltr', voice: 'sv-SE', hasTts: true },
@@ -39,7 +42,7 @@ export const LANGUAGES: LanguageDef[] = [
 ];
 
 /** Idiomas más populares primero en los selectores. */
-export const POPULAR_CODES = ['es', 'en', 'it', 'fr', 'de', 'pt', 'ja', 'zh', 'ko', 'ru', 'ar', 'nl', 'pl', 'tr'];
+export const POPULAR_CODES = ['es', 'en', 'it', 'fr', 'de', 'pt', 'la', 'ja', 'zh', 'ko', 'ru', 'ar', 'nl', 'pl', 'tr'];
 
 export function getLanguage(code: string): LanguageDef | undefined {
   return LANGUAGES.find((l) => l.code === code);

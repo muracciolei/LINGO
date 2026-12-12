@@ -8,6 +8,7 @@ interface Props {
   exercise: Exercise;
   targetVoice: string; // código del idioma de destino (para TTS)
   baseVoice: string;
+  targetTts?: boolean; // false si el idioma de destino no tiene voces fiables (p. ej. latín)
   onAnswer: (answer: Answer | null) => void;
 }
 
@@ -27,7 +28,7 @@ function SpeakerButton({ text, voice, slowLabel }: { text: string; voice: string
 }
 
 /** Vista de un ejercicio. Reporta la respuesta actual (null si incompleta) vía onAnswer. */
-export function ExerciseView({ exercise: ex, targetVoice, baseVoice, onAnswer }: Props) {
+export function ExerciseView({ exercise: ex, targetVoice, baseVoice, targetTts = true, onAnswer }: Props) {
   const t = useT();
   const [input, setInput] = useState('');
   const [selected, setSelected] = useState<number | null>(null);
@@ -110,7 +111,7 @@ export function ExerciseView({ exercise: ex, targetVoice, baseVoice, onAnswer }:
           <p style={{ fontSize: '1.25rem', fontWeight: 800 }} lang={ex.direction === 'to-target' ? baseVoice : targetVoice}>
             {ex.text}
           </p>
-          {ex.direction === 'to-base' && (
+          {ex.direction === 'to-base' && targetTts && (
             <div className="mt-8">
               <SpeakerButton text={ex.text} voice={targetVoice} slowLabel={t('ex.listen')} />
             </div>
@@ -296,7 +297,7 @@ export function ExerciseView({ exercise: ex, targetVoice, baseVoice, onAnswer }:
         <div className="text-center">
           <p className="text-muted" style={{ fontWeight: 700 }}>{t('ex.listen')}</p>
           <div className="mt-12" style={{ display: 'flex', justifyContent: 'center' }}>
-            <SpeakerButton text={ex.audioText} voice={targetVoice} slowLabel={t('ex.slow')} />
+            {targetTts ? <SpeakerButton text={ex.audioText} voice={targetVoice} slowLabel={t('ex.slow')} /> : <p style={{ fontWeight: 800 }}>{ex.audioText}</p>}
           </div>
           {ex.translation && <p className="text-muted mt-8" style={{ fontSize: '.8rem' }}>({t('review.translation')}: {ex.translation})</p>}
           <div className="mt-16 text-left">{optionList(ex.options)}</div>
@@ -352,7 +353,7 @@ export function ExerciseView({ exercise: ex, targetVoice, baseVoice, onAnswer }:
       return (
         <div>
           <div style={{ display: 'flex', justifyContent: 'center' }}>
-            <SpeakerButton text={ex.audioText} voice={targetVoice} slowLabel={t('ex.slow')} />
+            {targetTts ? <SpeakerButton text={ex.audioText} voice={targetVoice} slowLabel={t('ex.slow')} /> : <p style={{ fontWeight: 800 }}>{ex.audioText}</p>}
           </div>
           <p className="text-muted mt-16" style={{ fontSize: '.85rem', fontWeight: 700 }}>{t('ex.dictation')}</p>
           <input

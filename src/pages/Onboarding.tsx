@@ -96,7 +96,7 @@ export default function Onboarding() {
     navigate('/home');
   }
 
-  const canNext = step !== 2 || !!course;
+  const canNext = step !== 2 || (!!course && course.status !== 'in-development');
 
   return (
     <div className="app-main" style={{ maxWidth: 520 }}>

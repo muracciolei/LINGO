@@ -5,6 +5,9 @@ const loaders: Record<string, () => Promise<CourseContent>> = {
   'es-en': async () => (await import('./es-en')).default,
   'en-es': async () => (await import('./en-es')).default,
   'it-es': async () => (await import('./it-es')).default,
+  'es-la': async () => (await import('./es-la')).default,
+  'it-la': async () => (await import('./it-la')).default,
+  'en-la': async () => (await import('./en-la')).default,
 };
 
 const cache = new Map<string, CourseContent>();

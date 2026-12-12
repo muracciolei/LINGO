@@ -53,8 +53,10 @@ export default function Lesson() {
 
   const ex = lesson?.exercises[index] ?? null;
   const def = getCourseDef(courseId);
-  const targetVoice = def ? getLanguage(def.to)?.voice ?? def.to : 'en';
-  const baseVoice = def ? getLanguage(def.from)?.voice ?? def.from : 'es';
+  const targetLang = def ? getLanguage(def.to) : undefined;
+  const baseLang = def ? getLanguage(def.from) : undefined;
+  const targetVoice = targetLang?.voice ?? def?.to ?? 'en';
+  const baseVoice = baseLang?.voice ?? def?.from ?? 'es';
 
   const progress = lesson ? ((phase === 'results' ? lesson.exercises.length : index) / lesson.exercises.length) * 100 : 0;
 
@@ -180,6 +182,7 @@ export default function Lesson() {
             exercise={ex}
             targetVoice={targetVoice}
             baseVoice={baseVoice}
+            targetTts={targetLang?.hasTts ?? true}
             onAnswer={phase === 'answering' ? setAnswer : () => {}}
           />
         </div>

@@ -68,8 +68,10 @@ export default function Review() {
 
   if (!profile || !courseId || !cp) return null;
 
-  const targetVoice = def ? getLanguage(def.to)?.voice ?? def.to : 'en';
-  const baseVoice = def ? getLanguage(def.from)?.voice ?? def.from : 'es';
+  const targetLang = def ? getLanguage(def.to) : undefined;
+  const baseLang = def ? getLanguage(def.from) : undefined;
+  const targetVoice = targetLang?.voice ?? def?.to ?? 'en';
+  const baseVoice = baseLang?.voice ?? def?.from ?? 'es';
 
   function start() {
     const exs = buildReviewExercises(due.slice(0, 10), all);
@@ -118,7 +120,7 @@ export default function Review() {
         <div className="fade-in mt-12" key={ex.id}>
           <p className="text-muted" style={{ fontWeight: 800, fontSize: '.85rem', textTransform: 'uppercase' }}>{ex.prompt}</p>
           <div className="mt-12">
-            <ExerciseView key={ex.id} exercise={ex} targetVoice={targetVoice} baseVoice={baseVoice} onAnswer={checked ? () => {} : setAnswer} />
+            <ExerciseView key={ex.id} exercise={ex} targetVoice={targetVoice} baseVoice={baseVoice} targetTts={targetLang?.hasTts ?? true} onAnswer={checked ? () => {} : setAnswer} />
           </div>
         </div>
         {checked && validation && (

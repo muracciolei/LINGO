@@ -37,7 +37,7 @@ src/
     audio/        Web Speech API (síntesis / reconocimiento opcional)
     language-detection/
   content/
-    languages/    catálogo de 30 idiomas (datos, fuera de la UI)
+    languages/    catálogo de 31 idiomas (datos, fuera de la UI)
     courses/      cursos por par origen→destino (es-it A1 completo + muestras)
   locales/        es.json, en.json, it.json, fr.json, de.json, pt.json
   store/          zustand: perfil, progreso, acciones
