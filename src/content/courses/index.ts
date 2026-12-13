@@ -16,6 +16,7 @@ export const COURSE_DEFS: CourseDef[] = [
   { id: 'en-es', from: 'en', to: 'es', status: 'sample', levels: ['A1'] },
   { id: 'it-es', from: 'it', to: 'es', status: 'sample', levels: ['A1'] },
   { id: 'es-la', from: 'es', to: 'la', status: 'sample', levels: ['A1'] },
+  { id: 'es-no', from: 'es', to: 'no', status: 'sample', levels: ['A1'] },
   { id: 'it-la', from: 'it', to: 'la', status: 'sample', levels: ['A1'] },
   { id: 'en-la', from: 'en', to: 'la', status: 'sample', levels: ['A1'] },
   { id: 'es-fr', from: 'es', to: 'fr', status: 'in-development', levels: [] },

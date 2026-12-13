@@ -6,6 +6,7 @@ const loaders: Record<string, () => Promise<CourseContent>> = {
   'en-es': async () => (await import('./en-es')).default,
   'it-es': async () => (await import('./it-es')).default,
   'es-la': async () => (await import('./es-la')).default,
+  'es-no': async () => (await import('./es-no')).default,
   'it-la': async () => (await import('./it-la')).default,
   'en-la': async () => (await import('./en-la')).default,
 };

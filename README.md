@@ -9,7 +9,7 @@ Plataforma de aprendizaje de idiomas mobile-first, inspirada funcionalmente en D
 - **Mobile-first real**: navegación inferior en móvil, sidebar en escritorio, diseño responsive, modo claro/oscuro.
 - **6 idiomas de interfaz** (es, en, it, fr, de, pt) con detección automática (`navigator.languages` → fallback inglés) y cambio manual persistente. Idioma de interfaz e idioma de aprendizaje son independientes.
 - **Catálogo dinámico de 31 idiomas** (datos separados de la UI) y cursos identificados por par `origen→destino`. Los cursos sin contenido real se muestran como «en desarrollo», nunca como disponibles.
-- **Curso real completo Español → Italiano A1** (4 unidades, 19 lecciones, ~120 ejercicios con explicaciones) + muestras funcionales de `es-en`, `en-es`, `it-es`, `es-la`, `it-la` y `en-la` (latín clásico, sin depender de TTS).
+- **Curso real completo Español → Italiano A1** (4 unidades, 19 lecciones, ~120 ejercicios con explicaciones) + muestras funcionales de `es-en`, `en-es`, `it-es`, `es-la`, `it-la`, `en-la` (latín clásico, sin depender de TTS) y `es-no` (español → noruego, con TTS `nb-NO`).
 - **Motor de ejercicios modular**: traducción, opción múltiple, completar huecos, ordenar palabras, emparejar, imágenes, detectar errores, écoute (TTS), lectura, conversación simulada, dictado, tiempos verbales y diálogos.
 - **Pedagogía**: repetición espaciada (SM-2 adaptado), cola de repaso «Mi repaso», dominio de vocabulario (nueva → dominada) con fechas de próxima revisión.
 - **Gamificación educativa**: XP, racha diaria (fecha local), objetivo diario configurable, insignias, monedas (solo cosméticas) y corazones opcionales/desactivables.
