@@ -41,7 +41,20 @@ sin contenido real** (estados: `available` | `sample` | `in-development`).
 - [x] **CP4 — fr-en, de-en, pt-it como sample A1**: prompts/explicaciones en la lengua base
   (fr/de/pt). Con esto las 6 lenguas base tienen cursos reales; cubierto por `all-courses.test.ts`
   (carga dinámica, ids únicos, respuestas bien formadas, regla no-TTS, base cubierta).
-- [ ] CP5 — verificación final completa (tests, build, README, handoff) + deploy #2.
+- [x] **CP5 — verificación final + deploys hechos**:
+  - `npm test`: 32 tests OK (6 archivos), incl. `all-courses.test.ts` (14 cursos reales validados).
+  - `npm run build`: OK, chunks por curso (es-no 16.7 kB, es-fr 7.1 kB, …).
+  - Deploy #1 `036272d` (es-no) y deploy #2 `a5fac57` (6 cursos nuevos + test general) → GitHub Pages.
+  - Verificado en vivo en https://muracciolei.github.io/LINGO/ : la app carga sin errores de consola
+    y los chunks desplegados `assets/es-no-*.js` / `assets/es-fr-*.js` responden 200 con el contenido real.
+
+## Resultado de la sesión
+- Cursos reales pasan de 7 a **14**: se añaden es-no (2 unidades/6 lecciones), es-fr, es-de, es-pt,
+  fr-en, de-en, pt-it (1 unidad/3 lecciones cada uno).
+- **Las 6 lenguas base (es, en, it, fr, de, pt) ya tienen cursos reales** (test lo verifica).
+- Desde español ahora se puede aprender: italiano (A1 completo), inglés, latín, **noruego**, francés, alemán y portugués.
+- Próximos pasos sugeridos: ampliar es-no a A1 completo (más unidades), o activar pares pendientes
+  (en-it, en-fr, fr-es, de-es, pt-es, es-fi, es-ja, en-ko) con la misma receta de arriba.
 
 ## Comandos útiles (PowerShell, sin `&&` ni `tail`)
 - Tests: `npm test 2>&1 | Select-Object -Last 25`
