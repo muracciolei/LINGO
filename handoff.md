@@ -21,6 +21,12 @@ sin contenido real** (estados: `available` | `sample` | `in-development`).
 - available: es-it (A1 completo, 4 unidades / 19 lecciones)
 - sample: es-en, en-es, it-es, es-la, it-la, en-la
 - in-development: es-fr, es-de, es-pt, fr-la, de-la, pt-la, en-it, en-fr, fr-es, de-es, pt-es, es-fi, es-ja, en-ko
+
+## Estado del catálogo (actualizado CP3/CP4)
+- available: es-it
+- sample (14): es-en, en-es, it-es, es-la, it-la, en-la, **es-no, es-fr, es-de, es-pt, fr-en, de-en, pt-it**
+- in-development: fr-la, de-la, pt-la, en-it, en-fr, fr-es, de-es, pt-es, es-fi, es-ja, en-ko
+- Las 6 lenguas base (es, en, it, fr, de, pt) ya tienen cursos reales (verificado por test).
 - Catálogo de idiomas (`src/content/languages/index.ts`): 31 idiomas; `no` ya existe con TTS (`nb-NO`, `hasTts: true`).
 
 ## Checkpoints
@@ -30,9 +36,12 @@ sin contenido real** (estados: `available` | `sample` | `in-development`).
   `COURSE_DEFS` con `status: 'sample'`, test `norwegian.test.ts`.
 - [x] **CP2 — tests (27 OK) + build OK, deploy #1 hecho**: commit + push a `main` con es-no
   (`sample`, A1) + `norwegian.test.ts` + README + handoff.md. Chunk `dist/assets/es-no-*.js` generado.
-- [ ] CP3 — muestras es→fr, es→de, es→pt (suben de in-development a sample).
-- [ ] CP4 — muestras para las otras bases: fr→en, de→en, pt→it (las 6 lenguas base con cursos reales).
-- [ ] CP5 — verificación final completa (tests, build, README, handoff) + deploy final.
+- [x] **CP3 — es-fr, es-de, es-pt como sample A1**: 1 unidad × 3 lecciones c/u (saludos,
+  presentaciones, números), TTS fr-FR / de-DE / pt-PT. Subieron de `in-development` a `sample`.
+- [x] **CP4 — fr-en, de-en, pt-it como sample A1**: prompts/explicaciones en la lengua base
+  (fr/de/pt). Con esto las 6 lenguas base tienen cursos reales; cubierto por `all-courses.test.ts`
+  (carga dinámica, ids únicos, respuestas bien formadas, regla no-TTS, base cubierta).
+- [ ] CP5 — verificación final completa (tests, build, README, handoff) + deploy #2.
 
 ## Comandos útiles (PowerShell, sin `&&` ni `tail`)
 - Tests: `npm test 2>&1 | Select-Object -Last 25`
